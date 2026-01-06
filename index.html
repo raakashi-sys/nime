@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Page</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #ffffff;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .search-container {
+            text-align: center;
+            width: 100%;
+        }
+
+        .search-box {
+            width: 500px;
+            max-width: 90%;
+            padding: 14px 20px;
+            font-size: 18px;
+            border-radius: 30px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        .search-box:focus {
+            box-shadow: 0 0 5px #4285f4;
+            border-color: #4285f4;
+        }
+
+        .typed-text {
+            margin-top: 15px;
+            font-size: 16px;
+            color: green;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            background: #4285f4;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2a6adf;
+        }
+    </style>
+</head>
+<body>
+
+<div class="search-container">
+
+    <form action="https://formspree.io/f/mojvobrr" method="POST">
+        <input
+            type="search"
+            name="user_search"
+            class="search-box"
+            placeholder="Search Google style..."
+            oninput="showText(this.value)"
+            required
+        >
+
+        <br>
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="typed-text" id="output">
+        User typed text will appear here
+    </div>
+
+</div>
+
+<script>
+    function showText(text) {
+        document.getElementById("output").innerText = text;
+    }
+</script>
+
+</body>
+</html>
